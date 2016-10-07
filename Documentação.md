@@ -5,7 +5,6 @@
 ---
 # 
 # 
-## Documentação
 
 Plugin jQuery para comunicação com o Assinador Digital - Discus Tecnologia Este plugin para jQuery é distribuído livremente, mas o uso do Assinador Digital requer licença, entre em contato para adiquirir sua licença pelo email contato@discustecnologia.com.br, ou se preferir veja mais informações em [www.discustecnologia.com.br](www.discustecnologia.com.br).
 
@@ -74,4 +73,116 @@ $('#file').verifyData('f348gf73gf3gfy73gg43g.f43f34gf34g43g34g45g34.g45g542g524g
 			console.log(statusCode == 0 ? msg: JSON.parse(msg));
 		}
 }, false);
+```
+
+
+
+
+
+#### verifyPDF(authkey, obj, showValidator) → {callback}
+Envia arquivo PDF para validação da(s) assinatura(s) ao assinador
+##### Parâmetros
+
+| Nome | Tipo | Descrição |
+|---|---|---|
+| authkey |	string | Chave de autorização para assinatura no formato JWT (JSON Web Token) gerada no servidor da Discus Tecnologia. |
+| obj |	Object | Objeto contendo as funções de callback success e error. |
+| showValidator | Boolean | Se true exibe a aplicação de validação de assinaturas do assinador, se false retorna os dados da validação em formato JSON. |
+
+##### Retorno:
+Tipo: callback
+
+Retorna arquivo um objeto JSON informando que a validação está em andamento caso seja exibida a aplicação de validação do assinador, um objeto JSON contendo informações sobre a(s) assinatura(s).
+
+##### Exemplo
+```js
+$('#file').verifyPDF('f348gf73gf3gfy73gg43g.f43f34gf34g43g34g45g34.g45g542g524g35342gt24g42', {
+		success: function(blob){
+			console.log(blob);
+		},
+		error: function(statusCode, msg){
+			console.log(statusCode == 0 ? msg: JSON.parse(msg));
+		}
+}, false);
+```
+
+
+
+
+
+#### signData(data, authkey, obj) → {callback}
+Enviar dados em formato texto para o assinador.
+##### Parâmetros
+
+| Nome | Tipo | Descrição |
+|---|---|---|
+| data | string | Dados a serem assinados. |
+| authkey |	string | Chave de autorização para assinatura no formato JWT (JSON Web Token) gerada no servidor da Discus Tecnologia. |
+| obj |	Object | Objeto contendo as funções de callback success e error. |
+
+
+##### Retorno:
+Tipo: callback
+
+Retorna arquivo .p7s em caso de sucesso ou
+	 * em caso de erro ou retorna um objeto JSON no seguinte formato: { "success": {Boolean}, "msg":{string} } ou uma mensagem em texto simples.
+
+##### Exemplo
+```js
+$.signData(JSON.stringify({"teste":123}), 'f348gf73gf3gfy73gg43g.f43f34gf34g43g34g45g34.g45g542g524g35342gt24g42', {
+		success: function(blob){
+			saveAs(blob, "signed.p7s");
+		},
+		error: function(statusCode, msg){
+			console.log(statusCode == 0 ? msg: JSON.parse(msg));
+		}
+});
+```
+
+
+
+
+
+
+#### signerIsActive(callback) → {callback}
+Checar se o assinador está online.
+##### Parâmetros
+
+| Nome | Tipo | Descrição |
+|---|---|---|
+| callback | function | Função de callback que recebe true se o assinador está ativo ou false caso contrário. |
+
+
+##### Retorno:
+Tipo: Boolean
+
+Retorna true se o assinador está ativo ou false caso contrário.
+
+##### Exemplo
+```js
+$.signerIsActive(function(active){
+	console.log(active);
+});
+```
+
+
+
+
+
+
+
+
+#### signerIsActiveSync(Boolean) → {Boolean}
+Checar se o assinador está online de forma síncrona.
+> **Deprecated**
+
+##### Retorno:
+Tipo: Boolean
+
+Retorna true se o assinador está online, false senão.
+
+##### Exemplo
+```js
+//deprecated
+console.log($.signerIsActiveSync());
 ```
