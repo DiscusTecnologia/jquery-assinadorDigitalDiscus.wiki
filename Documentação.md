@@ -48,13 +48,12 @@ $('#file').signPDF('f348gf73gf3gfy73gg43g.f43f34gf34g43g34g45g34.g45g542g524g353
 
 
 
-#### verifyData(authkey, obj, showValidator) → {callback}
+#### verifyData(obj, showValidator) → {callback}
 Envia arquivo .p7s para validação da(s) assinatura(s) ao assinador
 ##### Parâmetros
 
 | Nome | Tipo | Descrição |
 |---|---|---|
-| authkey |	string | Chave de autorização para assinatura no formato JWT (JSON Web Token) gerada no servidor da Discus Tecnologia. |
 | obj |	Object | Objeto contendo as funções de callback success e error. |
 | showValidator | Boolean | Se true exibe a aplicação de validação de assinaturas do assinador, se false retorna os dados da validação em formato JSON. |
 
@@ -65,7 +64,7 @@ Retorna arquivo um objeto JSON informando que a validação está em andamento c
 
 ##### Exemplo
 ```js
-$('#file').verifyData('f348gf73gf3gfy73gg43g.f43f34gf34g43g34g45g34.g45g542g524g35342gt24g42', {
+$('#file').verifyData({
 		success: function(blob){
 			console.log(blob);
 		},
@@ -79,13 +78,12 @@ $('#file').verifyData('f348gf73gf3gfy73gg43g.f43f34gf34g43g34g45g34.g45g542g524g
 
 
 
-#### verifyPDF(authkey, obj, showValidator) → {callback}
+#### verifyPDF(obj, showValidator) → {callback}
 Envia arquivo PDF para validação da(s) assinatura(s) ao assinador
 ##### Parâmetros
 
 | Nome | Tipo | Descrição |
 |---|---|---|
-| authkey |	string | Chave de autorização para assinatura no formato JWT (JSON Web Token) gerada no servidor da Discus Tecnologia. |
 | obj |	Object | Objeto contendo as funções de callback success e error. |
 | showValidator | Boolean | Se true exibe a aplicação de validação de assinaturas do assinador, se false retorna os dados da validação em formato JSON. |
 
@@ -96,7 +94,7 @@ Retorna arquivo um objeto JSON informando que a validação está em andamento c
 
 ##### Exemplo
 ```js
-$('#file').verifyPDF('f348gf73gf3gfy73gg43g.f43f34gf34g43g34g45g34.g45g542g524g35342gt24g42', {
+$('#file').verifyPDF({
 		success: function(blob){
 			console.log(blob);
 		},
