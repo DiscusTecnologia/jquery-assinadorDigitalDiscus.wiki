@@ -1,5 +1,5 @@
 # jquery-assinadorDigitalDiscus
-![logo Discus Tecnologia](http://www.discustecnologia.com.br/images/logo_pq.png)
+![logo Discus Tecnologia](https://www.discustecnologia.com.br/images/logo_pq.png)
 ##### Plugin jQuery Assinador Digital - Discus Tecnologia
 
 ---
